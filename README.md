@@ -2,7 +2,7 @@
 
 Code, configurations and analysis for the paper of the same name (IEEE Access, under review).
 The complete simulation records (every trajectory behind every table) are archived separately on
-Zenodo: **DOI: 10.5281/zenodo.XXXXXXX** (see *Simulation records* below).
+Zenodo: **DOI: 10.5281/zenodo.24547042** (see *Simulation records* below).
 
 The study compares three policies for a tool-using LLM agent on the τ-Knowledge
 `banking_knowledge` domain of [τ²-bench](https://github.com/sierra-research/tau2-bench):
