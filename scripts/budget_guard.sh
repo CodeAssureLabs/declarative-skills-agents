@@ -11,7 +11,8 @@ set -a; . tau2-bench/.env; set +a
 FLOOR="${1:-1.00}"
 say() { echo "[$(date '+%H:%M:%S')] $*"; }
 say "guard armed, floor=\$${FLOOR}"
-while pgrep -f "run_experiment\.py" >/dev/null 2>&1; do
+alive() { for i in 1 2 3; do pgrep -f "run_experiment\.py" >/dev/null 2>&1 && return 0; sleep 5; done; return 1; }
+while alive; do
   b=$(curl -s --max-time 20 https://api.deepseek.com/user/balance \
         -H "Authorization: Bearer ${DEEPSEEK_API_KEY}" 2>/dev/null \
       | sed -n 's/.*"total_balance":"\([0-9.]*\)".*/\1/p')

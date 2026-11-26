@@ -1,0 +1,64 @@
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+num_trials: 1
+max_concurrency: 2
+seed: 300
+agent_llm: openrouter/google/gemini-3.1-flash-lite
+agent_llm_args:
+  max_tokens: 4096
+  extra_body:
+    provider:
+      order:
+      - google-ai-studio/flex
+      allow_fallbacks: false
+    usage:
+      include: true
+conditions:
+  revgem_rep2_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  revgem_rep2_baseline_embedding:
+    agent: baseline_agent
+    retrieval_config: deepseek_embeddings
+  revgem_rep2_declarative_golden:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  revgem_rep2_declarative_embedding:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings
+  revgem_rep3_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  revgem_rep3_baseline_embedding:
+    agent: baseline_agent
+    retrieval_config: deepseek_embeddings
+  revgem_rep3_declarative_golden:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  revgem_rep3_declarative_embedding:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings
+  revgem_placebo_golden:
+    agent: baseline_length_placebo
+    retrieval_config: golden_retrieval
+  revgem_placebo_embedding:
+    agent: baseline_length_placebo
+    retrieval_config: deepseek_embeddings
+  revgem_impskills_golden:
+    agent: imperative_v2_with_skills
+    retrieval_config: golden_retrieval
+  revgem_impskills_embedding:
+    agent: imperative_v2_with_skills
+    retrieval_config: deepseek_embeddings
+  revgem_abl_no_tool_restriction_golden:
+    agent: imperative_v2_no_tool_restriction
+    retrieval_config: golden_retrieval
+  revgem_abl_no_text_forcing_golden:
+    agent: imperative_v2_no_text_forcing
+    retrieval_config: golden_retrieval
+  revgem_abl_no_verification_phase_golden:
+    agent: imperative_v2_no_verification_phase
+    retrieval_config: golden_retrieval
+  revgem_abl_no_planning_phase_golden:
+    agent: imperative_v2_no_planning_phase
+    retrieval_config: golden_retrieval

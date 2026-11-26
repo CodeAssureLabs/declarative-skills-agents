@@ -1,0 +1,19 @@
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+num_trials: 1
+max_concurrency: 2
+seed: 300
+agent_llm: anthropic/claude-haiku-4-5-20251001
+agent_llm_args:
+  max_tokens: 4096
+conditions:
+  smoke_revhaiku_abl_no_tool_restriction_golden:
+    agent: imperative_v2_no_tool_restriction
+    retrieval_config: golden_retrieval
+  smoke_revhaiku_abl_no_verification_phase_golden:
+    agent: imperative_v2_no_verification_phase
+    retrieval_config: golden_retrieval
+task_ids:
+- task_001
+- task_010
+- task_089

@@ -1,0 +1,27 @@
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+num_trials: 1
+max_concurrency: 2
+seed: 300
+agent_llm: openrouter/google/gemini-3.1-flash-lite
+agent_llm_args:
+  max_tokens: 4096
+  extra_body:
+    provider:
+      order:
+      - google-ai-studio/flex
+      allow_fallbacks: false
+    usage:
+      include: true
+    reasoning:
+      effort: high
+task_ids:
+- task_001
+- task_010
+- task_089
+- task_020
+- task_045
+conditions:
+  smoke_gemT_high_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval

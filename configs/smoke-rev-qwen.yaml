@@ -1,0 +1,25 @@
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+num_trials: 1
+max_concurrency: 2
+seed: 300
+agent_llm: openrouter/qwen/qwen3.5-flash-02-23
+agent_llm_args:
+  max_tokens: 4096
+conditions:
+  smoke_revqwen_rep2_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  smoke_revqwen_rep2_baseline_embedding:
+    agent: baseline_agent
+    retrieval_config: deepseek_embeddings
+  smoke_revqwen_rep2_declarative_golden:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  smoke_revqwen_rep2_declarative_embedding:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings
+task_ids:
+- task_001
+- task_010
+- task_089

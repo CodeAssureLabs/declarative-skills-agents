@@ -116,3 +116,28 @@ def register_all():
         factory=create_precondition_gate_agent,
         name="precondition_gate_agent",
     )
+    _register_revision_agents()
+
+
+# --- IEEE Access revision controls (src/agents/imperative_ablations.py) -------
+REVISION_AGENTS = {
+    "imperative_v2_no_tool_restriction": "ImperativeNoToolRestriction",
+    "imperative_v2_no_text_forcing": "ImperativeNoTextForcing",
+    "imperative_v2_no_verification_phase": "ImperativeNoVerificationPhase",
+    "imperative_v2_no_planning_phase": "ImperativeNoPlanningPhase",
+    "imperative_v2_with_skills": "ImperativeWithSkills",
+    "baseline_length_placebo": "BaselineLengthPlacebo",
+}
+
+
+def _register_revision_agents():
+    import agents.imperative_ablations as abl
+
+    def make(cls):
+        def factory(tools, domain_policy, **kwargs):
+            return cls(tools=tools, domain_policy=domain_policy,
+                       llm=kwargs.get("llm"), llm_args=kwargs.get("llm_args"))
+        return factory
+
+    for name, cls_name in REVISION_AGENTS.items():
+        registry.register_agent_factory(factory=make(getattr(abl, cls_name)), name=name)

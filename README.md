@@ -14,6 +14,7 @@ The study compares three policies for a tool-using LLM agent on the τ-Knowledge
 | ImperativeAgent (v2, evaluated) | `src/agents/imperative_agent_v2.py` | phase machine, phase-specific instructions and tool lists, text-only phases |
 | PreconditionGateAgent | `src/agents/precondition_gate_agent.py` | blocks any write before a successful `log_verification` |
 | StrictPreconditionGateAgent | `src/agents/strict_gate_agent.py` | the gate plus valid-verification and ownership checks against the DB |
+| Ablations and prompt controls | `src/agents/imperative_ablations.py` | one-component-removed ImperativeAgent arms; length placebo; ImperativeAgent with skills |
 
 `imperative_agent_v3.py` (task queue, topological ordering, retry/escalation) is a later design
 that was **not** used for any reported result.
@@ -58,6 +59,7 @@ export PYTHONPATH=src
 python src/analysis/consistent_sim_tables.py   # main results tables (authoritative run map: MAP)
 python src/analysis/emit_tables.py             # LaTeX bodies of the write-accuracy and compliance tables
 python src/analysis/revision_stats.py          # interaction estimate, exclusions, gate paired tests, replicates
+python src/analysis/revision_runs.py           # replicates, prompt controls, ablations (revision runs)
 python src/analysis/retrieval_quality.py       # retrieval recall from logged KB_search calls + replay
 python src/analysis/failure_taxonomy.py        # failure classification
 python scripts/capfloor_metrics.py             # capability-floor table
@@ -79,6 +81,9 @@ for which run backs which cell; the older maps in `paired_pass1.py` and `write_a
 | User-simulator comparison | `qwenflash_*` (gpt-4o-mini simulator), `*_golden_haiku` (Haiku self-play) |
 | Capability floor | `screenfull_{lfm25,granite41,gemma412}_ctx32k` |
 | Run-to-run replication | `flashds_*` vs `flashds2_*`, `baseline_golden` vs `dspro2_baseline_golden`, `qwen2_*` vs `qwen3_*` |
+| Replicates (Section VII-A) | `revgemT_rep{2,3}_*` (Gemini, reasoning effort high via OpenRouter), `revqwen_rep2_*` |
+| Prompt controls (Section VII-B) | `revgem_placebo_*`, `revgem_impskills_*`, with references `revgem_rep2_*`, `revgem_imperative_*` (Gemini, reasoning off) |
+| ImperativeAgent ablations (Section VIII-A) | `revhaiku_abl_*` (vs. `haikuds_*_golden`), `revgem_abl_*` (vs. `revgem_imperative_golden`, `revgem_rep2_baseline_golden`) |
 
 Runs named `screenfull_*` without `_ctx32k` were made under Ollama's default 4096-token context,
 which truncated every prompt; they are kept for transparency and are not reported.
