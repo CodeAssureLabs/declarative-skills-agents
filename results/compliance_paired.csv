@@ -1,0 +1,17 @@
+model,retrieval,agent,n,base_rate,agent_rate,fixed_b,broke_c,mcnemar_p
+DeepSeek-v4-Pro,golden,declarative,92,0.0435,0.0543,1,2,1.0000
+DeepSeek-v4-Pro,golden,imperative,88,0.0455,0.0455,1,1,1.0000
+DeepSeek-v4-Pro,embedding,declarative,95,0.0316,0.0105,2,0,0.5000
+DeepSeek-v4-Pro,embedding,imperative,92,0.0326,0.0326,2,2,1.0000
+DeepSeek-v4-Flash,golden,declarative,93,0.0323,0.0968,0,6,0.0312
+DeepSeek-v4-Flash,golden,imperative,93,0.0323,0.0323,0,0,1.0000
+DeepSeek-v4-Flash,embedding,declarative,95,0.0211,0.0211,2,2,1.0000
+DeepSeek-v4-Flash,embedding,imperative,94,0.0213,0.0851,0,6,0.0312
+Gemini-3.1-Flash-Lite,golden,declarative,96,0.0312,0.0417,0,1,1.0000
+Gemini-3.1-Flash-Lite,golden,imperative,95,0.0316,0.0211,3,2,1.0000
+Gemini-3.1-Flash-Lite,embedding,declarative,96,0.0104,0.0000,1,0,1.0000
+Gemini-3.1-Flash-Lite,embedding,imperative,96,0.0104,0.0208,1,2,1.0000
+Haiku-4.5,golden,declarative,95,0.3474,0.1158,26,4,0.0001
+Haiku-4.5,golden,imperative,90,0.3556,0.0778,29,4,0.0000
+Haiku-4.5,embedding,declarative,95,0.1263,0.0421,11,3,0.0574
+Haiku-4.5,embedding,imperative,95,0.1263,0.0105,12,1,0.0034

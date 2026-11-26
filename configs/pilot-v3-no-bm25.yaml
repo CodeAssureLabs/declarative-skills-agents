@@ -1,0 +1,25 @@
+# Pilot v3 (golden + embedding only — no BM25). 5 tasks x 2 conditions x 1 trial.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-pro
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 5
+seed: 400
+
+task_ids:
+  - task_001
+  - task_002
+  - task_003
+  - task_004
+  - task_005
+
+conditions:
+  imperative_v3_golden:
+    agent: imperative_agent_v3
+    retrieval_config: golden_retrieval
+  imperative_v3_embedding:
+    agent: imperative_agent_v3
+    retrieval_config: deepseek_embeddings

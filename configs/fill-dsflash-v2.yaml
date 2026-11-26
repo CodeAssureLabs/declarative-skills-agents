@@ -1,0 +1,39 @@
+# DeepSeek-v4-Flash re-measurement (2026-09-02), all six conditions.
+#
+# WHY max_tokens IS 16384 HERE AND 4096 EVERYWHERE ELSE
+# -----------------------------------------------------
+# v4-flash has emitted reasoning tokens since May (96.1% of assistant messages
+# in baseline_embedding_flash). What changed is reasoning *length*:
+#     May 2026: mean 273, p90 659,  p99 2422
+#     Sep 2026: mean 464, p90 1289, p99 3408   (max 3917, i.e. at the 4096 cap)
+# At max_tokens=4096 the reasoning now crowds out the visible completion, so the
+# model returns empty content with no tool_calls and tau2 raises
+# "AssistantMessage must have either content or tool_calls" -- 15/24/52 tasks in
+# the flashds_* golden attempt. Those failures are not random: they are the
+# reasoning-heavy tasks, so the surviving subset is upward-biased on Pass^1.
+#
+# Holding the NOMINAL parameter at 4096 no longer reproduces the May BEHAVIOUR;
+# it truncates it. 16384 restores the headroom the model had in May, keeping
+# reasoning enabled (as it was in May) rather than disabling it.
+#
+# New save names: the May runs and the 4096 attempt are left untouched.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-flash
+agent_llm_args:
+  max_tokens: 16384
+num_trials: 1
+max_concurrency: 3
+seed: 300
+
+conditions:
+  flashds2_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  flashds2_declarative_golden:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  flashds2_imperative_golden:
+    agent: imperative_agent_v2
+    retrieval_config: golden_retrieval

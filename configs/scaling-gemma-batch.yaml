@@ -1,0 +1,20 @@
+# Gemma-4-31b-it paid-tier batch run: declarative_v2 + imperative_v2, all 97 tasks.
+# Auto-resume keeps the 7 declarative trials that already evaluated; reruns the rest.
+# Concurrency 20 (batch mode) now that the API key has paid-tier quota.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: gemini/gemma-4-31b-it
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 20
+seed: 300
+
+conditions:
+  declarative_v2_golden_gemma:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  imperative_v2_golden_gemma:
+    agent: imperative_agent_v2
+    retrieval_config: golden_retrieval

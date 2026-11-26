@@ -1,0 +1,33 @@
+# Gap fill (2026-08-31): DeepSeek-v4-Flash x golden retrieval under the COMMON
+# user simulator.
+#
+# Why: the original golden runs (baseline_golden_flash, declarative_v2_golden_flash,
+# 2026-05-11) were SELF-PLAY -- user_llm was deepseek-v4-flash -- so they are not
+# comparable under the fixed-pi_u protocol and the whole golden block was dropped
+# from Tables 4/6/7/8. Only imperative_v2_golden_flash used deepseek-v4-pro.
+#
+# New save names: the self-play runs are left untouched (they are evidence for the
+# user-simulator sensitivity analysis, Sec. 9.1). Naming follows the haikuds_*
+# convention = "<model>ds_" for the deepseek-v4-pro-simulator variant.
+# The imperative condition is re-run under the same name scheme so the triad is
+# uniform; imperative_v2_golden_flash is retained as a cross-check.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-flash
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 4
+seed: 300
+
+conditions:
+  flashds_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  flashds_declarative_golden:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  flashds_imperative_golden:
+    agent: imperative_agent_v2
+    retrieval_config: golden_retrieval

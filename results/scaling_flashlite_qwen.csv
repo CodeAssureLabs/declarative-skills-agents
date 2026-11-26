@@ -1,0 +1,9 @@
+agent,retrieval,model,condition,total_sims,infra_errors,n_eval,pass1,db_match,mean_turns,mean_tokens_in,mean_tokens_out,mean_cost_usd,note
+Baseline,Golden,gemini-3.1-flash-lite,baseline_golden_flashlite,97,1,96,0.2812,0.3125,24.15,195629,8345,0.022901,
+Declarative,Golden,gemini-3.1-flash-lite,declarative_v2_golden_flashlite,97,1,96,0.2812,0.2917,24.50,260748,9395,0.029833,
+Baseline,Embedding,gemini-3.1-flash-lite,baseline_embedding_flashlite,97,1,96,0.0521,0.0833,26.43,299572,9361,0.033701,
+Declarative,Embedding,gemini-3.1-flash-lite,declarative_v2_embedding_flashlite,97,1,96,0.1042,0.1354,26.77,408367,9798,0.044756,
+Imperative,Golden,gemini-3.1-flash-lite,imperative_v2_golden_flashlite,97,2,95,0.1474,0.1895,22.81,168337,8621,0.020282,
+Imperative,Embedding,gemini-3.1-flash-lite,imperative_v2_embedding_flashlite,6,0,6,0.0000,0.0000,12.67,60167,3944,0.007594,
+Baseline,Golden,qwen3.5:9b (ollama),baseline_golden_qwen,7,0,7,0.4286,0.5714,16.43,57237,7226,0.000000,
+Declarative,Golden,qwen3.5:9b (ollama),declarative_v2_golden_qwen,0,0,0,,,,,,,not run

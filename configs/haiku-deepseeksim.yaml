@@ -1,0 +1,21 @@
+# Robustness check: Haiku-4.5 agent + deepseek-v4-pro user-sim (paper used Haiku
+# on both sides). Tests whether the declarative compliance reduction survives a
+# strong, consistent user-sim. Golden retrieval, baseline+declarative+imperative.
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: anthropic/claude-haiku-4-5-20251001
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 2
+seed: 300
+conditions:
+  haikuds_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  haikuds_declarative_golden:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  haikuds_imperative_golden:
+    agent: imperative_agent_v2
+    retrieval_config: golden_retrieval

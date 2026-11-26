@@ -1,0 +1,23 @@
+# Gemma-4-31b-it full 97-task scaling probe + imperative condition.
+# Free tier = 15 rpm; concurrency 1, sequential conditions. Auto-resume picks up
+# the 10 tasks already done in baseline_golden_gemma / declarative_v2_golden_gemma.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: gemini/gemma-4-31b-it
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 1
+seed: 300
+
+conditions:
+  baseline_golden_gemma:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  declarative_v2_golden_gemma:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  imperative_v2_golden_gemma:
+    agent: imperative_agent_v2
+    retrieval_config: golden_retrieval

@@ -1,0 +1,20 @@
+# Model-scaling probe: baseline vs declarative_v2 on deepseek-v4-flash, golden retrieval.
+# Adds a second "weaker model" data point alongside Haiku-4.5 to test the
+# "skill files are a capability prosthetic" hypothesis.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-flash
+agent_llm: deepseek/deepseek-v4-flash
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 20
+seed: 300
+
+conditions:
+  baseline_golden_flash:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  declarative_v2_golden_flash:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval

@@ -1,0 +1,23 @@
+# Flash-lite retry: lower concurrency, sequential conditions to stay under 4M TPM cap.
+# Auto-resume keeps already-evaluated trials (~37/condition); reruns the rest.
+# 5 concurrent × ~20k input tokens × ~30 calls/min ≈ 3M TPM ⇒ headroom on 4M cap.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: gemini/gemini-3.1-flash-lite
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 5
+seed: 300
+
+conditions:
+  baseline_golden_flashlite:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  declarative_v2_golden_flashlite:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  imperative_v2_golden_flashlite:
+    agent: imperative_agent_v2
+    retrieval_config: golden_retrieval

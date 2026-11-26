@@ -1,0 +1,16 @@
+# Clean re-run of precondition-gate agent under fresh save names, low concurrency.
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-pro
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 2
+seed: 300
+conditions:
+  gate_golden_clean:
+    agent: precondition_gate_agent
+    retrieval_config: golden_retrieval
+  gate_embedding_clean:
+    agent: precondition_gate_agent
+    retrieval_config: deepseek_embeddings

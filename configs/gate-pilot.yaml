@@ -1,0 +1,22 @@
+# Pilot: precondition-gate agent (tool-level verified-before-write), DeepSeek-Pro.
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-pro
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 3
+seed: 300
+task_ids:
+  - task_001
+  - task_002
+  - task_003
+  - task_050
+  - task_070
+conditions:
+  gate_golden:
+    agent: precondition_gate_agent
+    retrieval_config: golden_retrieval
+  gate_embedding:
+    agent: precondition_gate_agent
+    retrieval_config: deepseek_embeddings

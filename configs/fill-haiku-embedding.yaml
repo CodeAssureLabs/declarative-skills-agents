@@ -1,0 +1,32 @@
+# Gap fill (2026-08-31): Haiku-4.5 x embedding retrieval under the COMMON
+# user simulator.
+#
+# Why: baseline/declarative/imperative_v2_embedding_haiku all completed (95
+# evaluable each) but configs/embed-retry-haiku.yaml set user_llm to Haiku
+# itself -- self-play -- so the whole embedding block was dropped from
+# Tables 5/6/7/8 under the fixed-pi_u protocol.
+#
+# New save names (haikuds_* = deepseek-v4-pro-simulator variant, matching
+# configs/haiku-deepseeksim.yaml). The self-play runs are left untouched.
+# Concurrency 4: Anthropic rate limits, and the deepseek user-sim runs
+# concurrently with two other fill jobs.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: anthropic/claude-haiku-4-5-20251001
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 4
+seed: 300
+
+conditions:
+  haikuds_baseline_embedding:
+    agent: baseline_agent
+    retrieval_config: deepseek_embeddings
+  haikuds_declarative_embedding:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings
+  haikuds_imperative_embedding:
+    agent: imperative_agent_v2
+    retrieval_config: deepseek_embeddings

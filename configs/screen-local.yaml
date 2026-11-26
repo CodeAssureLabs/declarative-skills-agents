@@ -1,0 +1,14 @@
+# Local Ollama compliance screen. Agent varies (set per run); user-sim deepseek-v4-pro.
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: ollama_chat/lfm2.5:latest
+agent_llm_args:
+  max_tokens: 4096
+  api_base: http://localhost:11434
+num_trials: 1
+max_concurrency: 2
+seed: 300
+conditions:
+  screen_lfm25_baseline:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval

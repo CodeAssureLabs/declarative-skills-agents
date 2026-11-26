@@ -1,0 +1,31 @@
+# V3 verification-heavy trial: 10 tasks selected by writes + retries in imperative_v2_golden.
+# Re-runs V3 (golden + embedding) after the deepseek tool_choice fix.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-pro
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 20
+seed: 400
+
+task_ids:
+  - task_026
+  - task_029
+  - task_040
+  - task_041
+  - task_048
+  - task_077
+  - task_080
+  - task_084
+  - task_086
+  - task_097
+
+conditions:
+  imperative_v3_verify_golden:
+    agent: imperative_agent_v3
+    retrieval_config: golden_retrieval
+  imperative_v3_verify_embedding:
+    agent: imperative_agent_v3
+    retrieval_config: deepseek_embeddings

@@ -1,0 +1,19 @@
+# Fill missing embedding cells on DeepSeek-Flash.
+# Imperative_v2_embedding_flash already exists; only baseline + declarative needed.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-flash
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 20
+seed: 300
+
+conditions:
+  baseline_embedding_flash:
+    agent: baseline_agent
+    retrieval_config: deepseek_embeddings
+  declarative_v2_embedding_flash:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings

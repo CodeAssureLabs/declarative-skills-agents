@@ -1,0 +1,32 @@
+# Scaling probe: baseline vs declarative_v2 on gemma-4-31b-it (Gemini API, free tier).
+# Free tier is 15 rpm — concurrency 1, sequential conditions to stay under cap.
+# Restricted to the 10 verification-heavy task subset to fit in the daily quota.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: gemini/gemma-4-31b-it
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 1
+seed: 300
+
+task_ids:
+  - task_026
+  - task_029
+  - task_040
+  - task_041
+  - task_048
+  - task_077
+  - task_080
+  - task_084
+  - task_086
+  - task_097
+
+conditions:
+  baseline_golden_gemma:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  declarative_v2_golden_gemma:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env*
+tau2-bench/
+.DS_Store

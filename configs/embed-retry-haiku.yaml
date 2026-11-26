@@ -1,0 +1,22 @@
+# Sequential retry: all 3 Haiku-embedding conditions one at a time.
+# Concurrency 10 (down from 20) keeps embedder worker count manageable.
+
+domain: banking_knowledge
+user_llm: anthropic/claude-haiku-4-5-20251001
+agent_llm: anthropic/claude-haiku-4-5-20251001
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 10
+seed: 300
+
+conditions:
+  declarative_v2_embedding_haiku:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings
+  baseline_embedding_haiku:
+    agent: baseline_agent
+    retrieval_config: deepseek_embeddings
+  imperative_v2_embedding_haiku:
+    agent: imperative_agent_v2
+    retrieval_config: deepseek_embeddings

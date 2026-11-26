@@ -1,0 +1,18 @@
+# Retry of the condition that died twice: exit -11 (SIGSEGV) at concurrency 4,
+# exit -6 (SIGABRT) at concurrency 2, both immediately after concurrent workers
+# loaded the local MiniLM embedder ("leaked semaphore objects" in the log).
+# The sibling baseline/declarative conditions survived only because they had 1
+# and 5 tasks left, so they never loaded the model concurrently. Concurrency 1
+# serialises the loads entirely.
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: anthropic/claude-haiku-4-5-20251001
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 1
+seed: 300
+conditions:
+  haikuds_imperative_embedding:
+    agent: imperative_agent_v2
+    retrieval_config: deepseek_embeddings

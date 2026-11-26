@@ -1,0 +1,22 @@
+# Sequential retry: all 3 Flash-Lite-embedding conditions, concurrency 2 to stay
+# under the 4M input-TPM cap with embedding-inflated prompts.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: gemini/gemini-3.1-flash-lite
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 2
+seed: 300
+
+conditions:
+  baseline_embedding_flashlite:
+    agent: baseline_agent
+    retrieval_config: deepseek_embeddings
+  declarative_v2_embedding_flashlite:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings
+  imperative_v2_embedding_flashlite:
+    agent: imperative_agent_v2
+    retrieval_config: deepseek_embeddings

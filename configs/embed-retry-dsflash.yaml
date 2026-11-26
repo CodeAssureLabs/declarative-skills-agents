@@ -1,0 +1,15 @@
+# Retry: DeepSeek-Flash declarative embedding (only this condition is missing).
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-flash
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 10
+seed: 300
+
+conditions:
+  declarative_v2_embedding_flash:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings

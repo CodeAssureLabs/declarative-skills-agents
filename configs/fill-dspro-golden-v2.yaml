@@ -1,0 +1,42 @@
+# DeepSeek-v4-Pro golden block re-measured 2026-09-03, to make the cross-model
+# golden comparison epoch-fair against flashds2_* (measured 2026-09-02).
+#
+# THE PROBLEM THIS FIXES
+# ----------------------
+# Table 4 currently reads DS-Flash golden baseline Pass^1 0.527 > DS-Pro 0.462,
+# inverting the expected ordering. Established by analysis, not assumption:
+#   - Same epoch (May, embedding, same sim): DS-Pro 0.211 > DS-Flash 0.147. Correct.
+#   - DS-Flash golden across epochs: May 0.379 -> Sep 0.527, with mean agent
+#     reasoning 330 -> 606. Its reasoning roughly doubled and its score rose.
+#   - The token budget is NOT the cause: on the 82 tasks common to the 4096 and
+#     16384 runs, Pass^1 is 0.549 vs 0.573 (delta +0.024); the 11 tasks only
+#     16384 could evaluate score 0.182 and pull the mean DOWN.
+# So the 0.462 is a May measurement of a model that has since changed. Matching
+# the epoch is the fix.
+#
+# max_tokens 16384 matches flashds2_*; see REVISION-STATUS.md 3c-bis.
+# New save names: the May runs stay untouched, so Table 9's gate experiment
+# (which compares against the May DS-Pro golden baseline) remains internally
+# consistent.
+# Baseline runs FIRST: it is the single most informative cell if the budget
+# runs out mid-block.
+
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: deepseek/deepseek-v4-pro
+agent_llm_args:
+  max_tokens: 16384
+num_trials: 1
+max_concurrency: 3
+seed: 300
+
+conditions:
+  dspro2_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  dspro2_declarative_golden:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  dspro2_imperative_golden:
+    agent: imperative_agent_v2
+    retrieval_config: golden_retrieval

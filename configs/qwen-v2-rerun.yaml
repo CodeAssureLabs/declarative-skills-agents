@@ -1,0 +1,31 @@
+# Qwen3.5-Flash re-run: all 3 agents under deepseek-v4-pro user-sim, for a
+# fully consistent 5th model (matches the user-sim of the other 4 models and
+# enables the declarative-vs-imperative_v2 compliance comparison on Qwen).
+# 3 agents x 2 retrieval x 97 tasks x 1 trial = 582 sims.
+domain: banking_knowledge
+user_llm: deepseek/deepseek-v4-pro
+agent_llm: openrouter/qwen/qwen3.5-flash-02-23
+agent_llm_args:
+  max_tokens: 4096
+num_trials: 1
+max_concurrency: 2
+seed: 300
+conditions:
+  qwen2_baseline_golden:
+    agent: baseline_agent
+    retrieval_config: golden_retrieval
+  qwen2_declarative_golden:
+    agent: declarative_agent_v2
+    retrieval_config: golden_retrieval
+  qwen2_imperative_golden:
+    agent: imperative_agent_v2
+    retrieval_config: golden_retrieval
+  qwen2_baseline_embedding:
+    agent: baseline_agent
+    retrieval_config: deepseek_embeddings
+  qwen2_declarative_embedding:
+    agent: declarative_agent_v2
+    retrieval_config: deepseek_embeddings
+  qwen2_imperative_embedding:
+    agent: imperative_agent_v2
+    retrieval_config: deepseek_embeddings
